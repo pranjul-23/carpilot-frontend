@@ -14,4 +14,8 @@ export const API_ENDPOINTS = {
   UPLOADS: {
     LICENSE: "/uploads/license",
   },
+  BOOKINGS: {
+    BASE: "/bookings",
+    MY_BOOKINGS: "/bookings/me",
+  },
 } as const;

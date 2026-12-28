@@ -1,40 +1,40 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, useActionState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { loginCustomer, loginDriver } from "@/services/auth.service";
-import type { UserRole } from "@/types/auth";
+import type { UserRole, LoginActionState, LoginPayload } from "@/types/auth";
+import RoleSwitcher from "@/components/RoleSwitcher";
+import { loginFormAction } from "@/actions/loginFormAction";
+import FieldError from "@/components/FieldError";
+
+const defaultValues: LoginPayload = {
+  phone: "",
+  password: "",
+};
+
+const initialState: LoginActionState = {
+  success: false,
+  errors: {},
+  values: defaultValues,
+};
 
 const LoginPage = () => {
   const router = useRouter();
   const [role, setRole] = useState<UserRole>("DRIVER");
-  const [phone, setPhone] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState("");
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setError("");
-    setIsSubmitting(true);
+  const [state, formAction, isPending] = useActionState<
+    LoginActionState,
+    FormData
+  >(async (_prevState, formData) => {
+    const result = await loginFormAction(_prevState, formData, role);
 
-    try {
-      const payload = { phone: phone.trim(), password };
-      if (role === "DRIVER") {
-        await loginDriver(payload);
-      } else {
-        await loginCustomer(payload);
-      }
-
+    if (result.success) {
       router.push("/dashboard");
       router.refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Failed to log in.");
-    } finally {
-      setIsSubmitting(false);
     }
-  };
+    return result;
+  }, initialState);
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
@@ -49,27 +49,9 @@ const LoginPage = () => {
         </div>
 
         {/* Role Switcher */}
-        <div className="mb-6 grid grid-cols-2 rounded-lg bg-slate-100 p-1">
-          {(["DRIVER", "CUSTOMER"] as const).map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => {
-                setRole(item);
-                setError("");
-              }}
-              className={`rounded-md py-2 text-sm font-medium transition cursor-pointer ${
-                role === item
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              {item === "DRIVER" ? "Driver" : "Customer"}
-            </button>
-          ))}
-        </div>
+        <RoleSwitcher role={role} onRoleChange={(role) => setRole(role)} />
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form key={role} action={formAction} noValidate className="space-y-4">
           <div>
             <label
               htmlFor="phone"
@@ -79,13 +61,14 @@ const LoginPage = () => {
             </label>
             <input
               id="phone"
+              name="phone"
               type="tel"
               required
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
+              defaultValue={state.values.phone}
               placeholder="e.g. 9559454955"
               className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-slate-900"
             />
+            <FieldError message={state.errors.phone?.[0]} />
           </div>
 
           <div>
@@ -97,27 +80,28 @@ const LoginPage = () => {
             </label>
             <input
               id="password"
+              name="password"
               type="password"
               required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+              defaultValue={state.values.password}
               placeholder="Enter your password"
               className="mt-1 w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-slate-900"
             />
+            <FieldError message={state.errors.password?.[0]} />
           </div>
 
-          {error && (
+          {state.errors._form?.[0] && (
             <div className="rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
-              {error}
+              {state.errors._form?.[0]}
             </div>
           )}
 
           <button
             type="submit"
-            disabled={isSubmitting}
+            disabled={isPending}
             className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-slate-800 cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting
+            {isPending
               ? "Signing in..."
               : `Sign in as ${role === "DRIVER" ? "Driver" : "Customer"}`}
           </button>

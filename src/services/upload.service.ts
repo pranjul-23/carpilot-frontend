@@ -1,5 +1,5 @@
 // src/services/upload.service.ts
-import { apiClient } from "@/lib/axios";
+import { apiClient } from "@/lib/apiClient";
 import { API_ENDPOINTS } from "@/constants/endpoints";
 import type { ApiResponse } from "@/types/auth";
 
@@ -10,11 +10,17 @@ export interface UploadedFileResponse {
 }
 
 export const uploadLicenseDoc = async (file: File): Promise<string> => {
-  const { data } = await apiClient.post<ApiResponse<UploadedFileResponse>>(
+  const res = await apiClient<ApiResponse<UploadedFileResponse>>(
     API_ENDPOINTS.UPLOADS.LICENSE,
-    { contentType: file.type, fileSize: file.size },
+    {
+      method: "POST",
+      body: JSON.stringify({
+        contentType: file.type,
+        fileSize: file.size,
+      }),
+    },
   );
-  const { uploadUrl, objectKey } = data.data;
+  const { uploadUrl, objectKey } = res.data;
 
   // 2. Upload file bytes directly to Oracle Cloud Object Storage
   const ociResponse = await fetch(uploadUrl, {

@@ -3,9 +3,7 @@ import { API_ENDPOINTS } from "@/constants/endpoints";
 import type {
   ApiResponse,
   AuthUser,
-  CustomerProfile,
   CustomerRegisterPayload,
-  DriverProfile,
   DriverRegisterPayload,
   LoginPayload,
 } from "@/types/auth";

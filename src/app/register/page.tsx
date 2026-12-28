@@ -19,6 +19,7 @@ import type {
 
 import { registerFormAction } from "@/actions/registerFormAction";
 import FieldError from "@/components/FieldError";
+import RoleSwitcher from "@/components/RoleSwitcher";
 
 const userTabs: UserRole[] = ["CUSTOMER", "DRIVER"];
 
@@ -34,6 +35,11 @@ const defaultValues: DriverRegisterPayload = {
   licenseDocUrl: "",
 };
 
+const initialState: RegisterActionState = {
+  success: false,
+  errors: {},
+  values: defaultValues,
+};
 const RegisterPage = () => {
   const router = useRouter();
   const [role, setRole] = useState<UserRole>("DRIVER");
@@ -44,23 +50,20 @@ const RegisterPage = () => {
   const [state, formAction, isPending] = useActionState<
     RegisterActionState,
     FormData
-  >(
-    async (_prevState, formData) => {
-      const result = await registerFormAction(
-        _prevState,
-        formData,
-        role,
-        licenseDocKey,
-      );
+  >(async (_prevState, formData) => {
+    const result = await registerFormAction(
+      _prevState,
+      formData,
+      role,
+      licenseDocKey,
+    );
 
-      if (result.success) {
-        router.push("/dashboard");
-        router.refresh();
-      }
-      return result;
-    },
-    { success: false, errors: {}, values: defaultValues },
-  );
+    if (result.success) {
+      router.push("/dashboard");
+      router.refresh();
+    }
+    return result;
+  }, initialState);
 
   useEffect(() => {
     let active = true;
@@ -103,22 +106,7 @@ const RegisterPage = () => {
         </div>
 
         {/* Role Switcher */}
-        <div className="mb-6 grid grid-cols-2 rounded-lg bg-slate-100 p-1">
-          {userTabs.map((item) => (
-            <button
-              key={item}
-              type="button"
-              onClick={() => setRole(item)}
-              className={`rounded-md py-2 text-sm font-medium transition cursor-pointer ${
-                role === item
-                  ? "bg-white text-slate-900 shadow-xs"
-                  : "text-slate-600 hover:text-slate-900"
-              }`}
-            >
-              {item === "DRIVER" ? "Driver" : "Customer"}
-            </button>
-          ))}
-        </div>
+        <RoleSwitcher role={role} onRoleChange={(role) => setRole(role)} />
 
         <form key={role} action={formAction} noValidate className="space-y-4">
           <div className="grid grid-cols-1 gap-4">

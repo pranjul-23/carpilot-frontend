@@ -26,6 +26,7 @@ export interface DriverProfile extends BaseProfile {
   license_doc_url?: string | null;
   hourly_rate: number | string;
   is_available?: boolean;
+  is_verified?: boolean;
 }
 
 export type AuthUser = CustomerProfile | DriverProfile;
@@ -54,4 +55,10 @@ export interface RegisterActionState {
   success: boolean;
   errors: Record<string, string[] | undefined>;
   values: Partial<DriverRegisterPayload>;
+}
+
+export interface LoginActionState {
+  success: boolean;
+  errors: Record<string, string[] | undefined>;
+  values: Partial<LoginPayload>;
 }
