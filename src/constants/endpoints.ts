@@ -8,6 +8,7 @@ export const API_ENDPOINTS = {
     LOGOUT: "/auth/logout",
   },
   DRIVERS: {
+    BASE: "/drivers",
     AVAILABILITY: "/drivers/me/availability",
     BY_ID: (id: string) => `/drivers/${id}`,
   },

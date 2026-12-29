@@ -5,7 +5,9 @@ interface CustomerDashboardProps {
   customer: CustomerProfile;
 }
 
-const CustomerDashboard = ({ customer }: CustomerDashboardProps) => {
+export default function CustomerDashboard({
+  customer,
+}: CustomerDashboardProps) {
   return (
     <section className="space-y-6">
       <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
@@ -30,11 +32,10 @@ const CustomerDashboard = ({ customer }: CustomerDashboardProps) => {
           Recent Bookings
         </h2>
         <p className="mt-2 text-sm text-slate-500">
-          No bookings yet for {customer.full_name}. Your upcoming and completed trips will appear here.
+          No bookings yet for {customer.full_name}. Your upcoming and completed
+          trips will appear here.
         </p>
       </div>
     </section>
   );
-};
-
-export default CustomerDashboard;
+}

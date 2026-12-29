@@ -4,9 +4,9 @@ import { useState, useActionState, type ChangeEvent } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import type { UserRole, LoginActionState, LoginPayload } from "@/types/auth";
-import RoleSwitcher from "@/components/RoleSwitcher";
+import { RoleSwitcher } from "@/components/RoleSwitcher";
 import { loginFormAction } from "@/actions/loginFormAction";
-import FieldError from "@/components/FieldError";
+import { FieldError } from "@/components/FieldError";
 
 const defaultValues: LoginPayload = {
   phone: "",
@@ -19,7 +19,7 @@ const initialState: LoginActionState = {
   values: defaultValues,
 };
 
-const LoginPage = () => {
+export default function LoginPage() {
   const router = useRouter();
   const [role, setRole] = useState<UserRole>("DRIVER");
 
@@ -119,6 +119,4 @@ const LoginPage = () => {
       </div>
     </main>
   );
-};
-
-export default LoginPage;
+}

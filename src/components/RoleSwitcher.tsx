@@ -6,7 +6,7 @@ interface RoleSwitcherType {
 
 const userRoles: UserRole[] = ["DRIVER", "CUSTOMER"] as const;
 
-export default function RoleSwitcher({ role, onRoleChange }: RoleSwitcherType) {
+export function RoleSwitcher({ role, onRoleChange }: RoleSwitcherType) {
   return (
     <div className="mb-6 grid grid-cols-2 rounded-lg bg-slate-100 p-1">
       {userRoles.map((item) => (

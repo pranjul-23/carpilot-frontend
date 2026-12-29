@@ -1,9 +1,9 @@
 import { AuthUser } from "@/types/auth";
 import { redirect } from "next/navigation";
-import { getCurrentUser } from "@/services/auth.server";
+import { getCurrentUser } from "@/services/auth.service";
 import DriverDashboard from "@/components/dashboard/DriverDashboard";
 import CustomerDashboard from "@/components/dashboard/CustomerDashboard";
-import LogoutButton from "../Logout";
+import { LogoutButton } from "../Logout";
 
 export default async function DashboardContent() {
   let profile: AuthUser | null = null;
@@ -32,7 +32,7 @@ export default async function DashboardContent() {
             {profile.email} • {profile.phone}
           </p>
         </div>
-         <LogoutButton />
+        <LogoutButton />
       </header>
 
       {profile.role === "DRIVER" ? (

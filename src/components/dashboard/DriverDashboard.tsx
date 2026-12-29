@@ -1,11 +1,11 @@
 import type { DriverProfile } from "@/types/auth";
-import DriverAvailabilityToggle from "./DriverAvailabilityToggle";
+import DriverAvailabilityToggle from "../drivers/DriverAvailabilityToggle";
 
 type DriverDashboardProps = {
   driver: DriverProfile;
 };
 
-const DriverDashboard = ({ driver }: DriverDashboardProps) => {
+export default function DriverDashboard({ driver }: DriverDashboardProps) {
   return (
     <section className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs">
@@ -51,6 +51,4 @@ const DriverDashboard = ({ driver }: DriverDashboardProps) => {
       </div>
     </section>
   );
-};
-
-export default DriverDashboard;
+}

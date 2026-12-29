@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { logout } from "@/services/auth.service";
 
-const LogoutButton = () => {
+export function LogoutButton() {
   const router = useRouter();
   const [isPending, setIsPending] = useState(false);
 
@@ -31,6 +31,4 @@ const LogoutButton = () => {
       {isPending ? "Logging out..." : "Logout"}
     </button>
   );
-};
-
-export default LogoutButton;
+}

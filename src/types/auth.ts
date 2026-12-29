@@ -24,7 +24,7 @@ export interface DriverProfile extends BaseProfile {
   city: string;
   license_number: string;
   license_doc_url?: string | null;
-  hourly_rate: number | string;
+  hourly_rate: string;
   is_available?: boolean;
   is_verified?: boolean;
 }

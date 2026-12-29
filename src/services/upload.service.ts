@@ -9,7 +9,7 @@ export interface UploadedFileResponse {
   expiresIn: number;
 }
 
-export const uploadLicenseDoc = async (file: File): Promise<string> => {
+export async function uploadLicenseDoc(file: File): Promise<string> {
   const res = await apiClient<ApiResponse<UploadedFileResponse>>(
     API_ENDPOINTS.UPLOADS.LICENSE,
     {
@@ -36,4 +36,4 @@ export const uploadLicenseDoc = async (file: File): Promise<string> => {
   }
 
   return objectKey;
-};
+}

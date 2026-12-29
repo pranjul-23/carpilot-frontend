@@ -3,7 +3,7 @@
 import { useState, useActionState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import FileUpload from "@/components/FileUpload";
+import { FileUpload } from "@/components/FileUpload";
 import {
   getStatesOfCountry,
   getCitiesOfState,
@@ -18,8 +18,8 @@ import type {
 } from "@/types/auth";
 
 import { registerFormAction } from "@/actions/registerFormAction";
-import FieldError from "@/components/FieldError";
-import RoleSwitcher from "@/components/RoleSwitcher";
+import { FieldError } from "@/components/FieldError";
+import { RoleSwitcher } from "@/components/RoleSwitcher";
 
 const userTabs: UserRole[] = ["CUSTOMER", "DRIVER"];
 
@@ -40,7 +40,8 @@ const initialState: RegisterActionState = {
   errors: {},
   values: defaultValues,
 };
-const RegisterPage = () => {
+
+export default function RegisterPage() {
   const router = useRouter();
   const [role, setRole] = useState<UserRole>("DRIVER");
   const [licenseDocKey, setLicenseDocKey] = useState<string>("");
@@ -325,6 +326,4 @@ const RegisterPage = () => {
       </div>
     </main>
   );
-};
-
-export default RegisterPage;
+}

@@ -8,9 +8,9 @@ type DriverAvailabilityToggleProps = {
   isAvailable: boolean;
 };
 
-const DriverAvailabilityToggle = ({
+export default function DriverAvailabilityToggle({
   isAvailable,
-}: DriverAvailabilityToggleProps) => {
+}: DriverAvailabilityToggleProps) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
@@ -76,6 +76,4 @@ const DriverAvailabilityToggle = ({
       )}
     </div>
   );
-};
-
-export default DriverAvailabilityToggle;
+}
